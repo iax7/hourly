@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hourly"
+version = "0.3.0"
+description = "Announce the time out loud, macOS \"Announce the Time\" style"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    'tomli>=2.0; python_version < "3.11"',
+]
+
+[project.optional-dependencies]
+edge = ["edge-tts>=7.3.1"]
+
+[project.scripts]
+hourly = "hourly.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hourly"]

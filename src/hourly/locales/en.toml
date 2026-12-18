@@ -1,0 +1,76 @@
+# English (en) wording for announcing the time.
+#
+# Uses the traditional English order (minutes before the hour in some cases,
+# e.g. "quarter past three", "ten to four"), which the templates support by
+# placing {verb}, {hour} and {minutes} freely.
+
+language = "en"
+
+[numbers]
+# 0-29, in order.
+units = [
+  "zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
+  "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
+  "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "twenty-one",
+  "twenty-two", "twenty-three", "twenty-four", "twenty-five", "twenty-six",
+  "twenty-seven", "twenty-eight", "twenty-nine",
+]
+# 30, 40, 50 (index = tens / 10; the first three slots are unused).
+tens = ["", "", "", "thirty", "forty", "fifty"]
+# Glue between a ten and a unit: 41 -> "forty" + joiner + "one".
+joiner = "-"
+# English has no special hour forms (Spanish feminine una/veintiuna).
+
+# Parts of the day, in order; the first range containing the hour wins.
+# start is inclusive, end exclusive, in 24-hour time.
+[[day_parts]]
+start = 0
+end = 6
+name = "at night"
+
+[[day_parts]]
+start = 6
+end = 12
+name = "in the morning"
+
+[[day_parts]]
+start = 12
+end = 13
+name = "at noon"
+
+[[day_parts]]
+start = 13
+end = 18
+name = "in the afternoon"
+
+[[day_parts]]
+start = 18
+end = 20
+name = "in the evening"
+
+[[day_parts]]
+start = 20
+end = 24
+name = "at night"
+
+[clock12]
+# Whole phrase for each minute case.
+verb_one = "It's"
+verb_many = "It's"
+on_the_hour = "{verb} {hour} o'clock"
+quarter_past = "{verb} quarter past {hour}"
+half_past = "{verb} half past {hour}"
+minutes_past = "{verb} {minutes} past {hour}"
+quarter_to = "{verb} quarter to {hour}"
+minutes_to = "{verb} {minutes} to {hour}"
+# Whole phrase: time phrase + part of the day.
+sentence = "{time} {day_part}"
+
+[clock24]
+verb_one = "It's"
+verb_many = "It's"
+on_the_hour = "{verb} {hour} o'clock"
+minutes_past = "{verb} {hour} {minutes}"
+# Midnight and the first hour have their own wording.
+zero = "It's midnight"
+zero_minutes = "It's {minutes} past midnight"

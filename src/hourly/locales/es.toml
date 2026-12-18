@@ -1,0 +1,75 @@
+# Spanish (es) wording for announcing the time.
+#
+# To add a language, copy this file (or en.toml) to <code>.toml, translate
+# the values and keep the keys and the number of list entries. Then use
+# `lang = "<code>"` in config.toml or HOURLY_LANG=<code>. Templates use str.format
+# fields:
+# {verb}, {hour}, {minutes}, {time} and {day_part}; any template may place
+# those fields in whatever order sounds natural in the language.
+
+language = "es"
+
+[numbers]
+# 0-29, in order.
+units = [
+  "cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho",
+  "nueve", "diez", "once", "doce", "trece", "catorce", "quince", "dieciséis",
+  "diecisiete", "dieciocho", "diecinueve", "veinte", "veintiuno", "veintidós",
+  "veintitrés", "veinticuatro", "veinticinco", "veintiséis", "veintisiete",
+  "veintiocho", "veintinueve",
+]
+# 30, 40, 50 (index = tens / 10; the first three slots are unused).
+tens = ["", "", "", "treinta", "cuarenta", "cincuenta"]
+# Glue between a ten and a unit: 41 -> "cuarenta" + joiner + "uno".
+joiner = " y "
+# Forms used when the number counts hours (Spanish feminine: una, veintiuna).
+hour_forms = { 1 = "una", 21 = "veintiuna" }
+
+# Parts of the day, in order; the first range containing the hour wins.
+# start is inclusive, end exclusive, in 24-hour time.
+[[day_parts]]
+start = 0
+end = 6
+name = "de la madrugada"
+
+[[day_parts]]
+start = 6
+end = 12
+name = "de la mañana"
+
+[[day_parts]]
+start = 12
+end = 13
+name = "del mediodía"
+
+[[day_parts]]
+start = 13
+end = 20
+name = "de la tarde"
+
+[[day_parts]]
+start = 20
+end = 24
+name = "de la noche"
+
+[clock12]
+# Whole phrase for each minute case.
+verb_one = "Es la"
+verb_many = "Son las"
+on_the_hour = "{verb} {hour} en punto"
+quarter_past = "{verb} {hour} y cuarto"
+half_past = "{verb} {hour} y media"
+minutes_past = "{verb} {hour} y {minutes}"
+quarter_to = "{verb} {hour} menos cuarto"
+minutes_to = "{verb} {hour} menos {minutes}"
+# Whole phrase: time phrase + part of the day.
+sentence = "{time} {day_part}"
+
+[clock24]
+verb_one = "Es la"
+verb_many = "Son las"
+on_the_hour = "{verb} {hour} en punto"
+minutes_past = "{verb} {hour} y {minutes}"
+# Midnight has its own wording in Spanish ("cero horas").
+zero = "Son las cero horas"
+zero_minutes = "{zero} y {minutes}"

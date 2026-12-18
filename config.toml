@@ -1,0 +1,21 @@
+# Baseline preferences for running hourly from this repository.
+#
+# Priority (later overrides earlier):
+#   built-in defaults < this file < ~/.config/hourly/config.toml < HOURLY_* env
+# This file is only read when running from the checkout (./hourly or
+# python -m hourly), never from an installed package. Edit it and run ./hourly:
+# changes apply on the next run. Use HOURLY_CONFIG=/path to point at another file
+# or HOURLY_CONFIG= to disable config files.
+
+engine = "auto"              # auto | piper | espeak | edge
+# piper_model = "~/.local/share/piper-voices/es_MX-claude-high.onnx"
+voice = "es-419+f3"          # espeak-ng voice
+edge_voice = "es-MX-DaliaNeural"
+rate = 160                   # espeak-ng words per minute (120-220)
+pitch = 48                   # espeak-ng pitch (0-99)
+amp = 110                    # espeak-ng volume (0-200)
+format = 12                  # 12 or 24
+lang = "es"                  # es | en
+# quiet = "23-7"             # do not announce between these hours
+chime = true
+cache = "auto"               # auto | on | off
