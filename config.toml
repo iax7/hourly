@@ -7,7 +7,7 @@
 # changes apply on the next run. Use HOURLY_CONFIG=/path to point at another file
 # or HOURLY_CONFIG= to disable config files.
 
-engine = "auto"              # auto | piper | espeak | edge
+engine = "edge"              # auto | piper | espeak | edge
 # piper_model = "~/.local/share/piper-voices/es_MX-claude-high.onnx"
 voice = "es-419+f3"          # espeak-ng voice
 edge_voice = "es-MX-DaliaNeural"
