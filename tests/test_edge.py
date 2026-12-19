@@ -170,13 +170,30 @@ class TestEdgeResolution(unittest.TestCase):
 
     def test_available_is_used_with_espeak_fallback(self):
         cfg = Config(engine="edge", edge_voice="es-AR-ElenaNeural")
-        with mock.patch.dict(sys.modules, {"edge_tts": fake_module()}):
+        with mock.patch.dict(sys.modules, {"edge_tts": fake_module()}), mock.patch(
+            "hourly.engines.piper.PiperEngine.detect",
+            return_value=Detection(False, "no piper"),
+        ):
             resolved = resolve(cfg)
         self.assertEqual(resolved.engine.name, "edge")
         self.assertEqual(resolved.engine.voice, "es-AR-ElenaNeural")
         self.assertIsNotNone(resolved.fallback)
         self.assertEqual(resolved.fallback.name, "espeak")
+        self.assertEqual(resolved.extra_fallbacks, ())
         self.assertEqual(resolved.reason, "")
+
+    def test_available_prefers_piper_then_espeak_fallback(self):
+        cfg = Config(engine="edge")
+        with mock.patch.dict(sys.modules, {"edge_tts": fake_module()}), mock.patch(
+            "hourly.engines.piper.PiperEngine.detect",
+            return_value=Detection(True, "model"),
+        ), mock.patch(
+            "hourly.engines.espeak.EspeakEngine.detect",
+            return_value=Detection(True),
+        ):
+            resolved = resolve(cfg)
+        self.assertEqual(resolved.engine.name, "edge")
+        self.assertEqual([engine.name for engine in resolved.fallbacks], ["piper", "espeak"])
 
     def test_auto_never_picks_edge(self):
         cfg = Config(engine="auto")

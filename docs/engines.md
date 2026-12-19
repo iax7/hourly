@@ -56,6 +56,9 @@ Other Spanish voices: `es-MX-JorgeNeural`, `es-US-PalomaNeural`,
 Output is MP3: `pw-play` and `paplay` (libsndfile with MP3 support) play it
 directly; `aplay` needs `ffmpeg` on `PATH` to transcode on the fly. If
 `edge-tts` is missing, `hourly` falls back to `espeak-ng` with a warning.
+If Edge synthesis fails (for example right after resuming from sleep, before
+Wi-Fi reconnects), it falls back immediately to Piper when a voice is
+installed, and then to `espeak-ng`.
 
 `./hourly --check` shows what was detected:
 

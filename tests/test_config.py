@@ -219,7 +219,7 @@ class TestCheckoutConfig(unittest.TestCase):
         })
         self.assertEqual(cfg.fmt, 12)
         self.assertEqual(cfg.lang, "es")
-        self.assertEqual(cfg.engine, "auto")
+        self.assertEqual(cfg.engine, "edge")
 
     def _tempdir(self):
         tmp = tempfile.TemporaryDirectory()

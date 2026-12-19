@@ -91,6 +91,60 @@ class TestAnnouncer(unittest.TestCase):
         self.assertEqual(len(played), 2)
 
     @mock.patch("hourly.announce.play", return_value=True)
+    def test_cache_miss_engine_failure_tries_fallback_once(self, fake_play):
+        class FailingEngine(FakeEngine):
+            def synth(self, text, dest):
+                self.calls.append(text)
+                return False
+
+        engine = FailingEngine()
+        fallback = FakeEngine()
+        cache = AudioCache(self.root / "cache", "fp")
+        announcer = Announcer(
+            self.cfg,
+            engine,
+            fallback,
+            "pw-play",
+            cache,
+            self.root / "chime.wav",
+            stream=io.StringIO(),
+            error_stream=io.StringIO(),
+        )
+        announcer.announce(15, 45)
+        self.assertEqual(len(engine.calls), 1)
+        self.assertEqual(len(fallback.calls), 1)
+        self.assertIn("using fake", announcer.err.getvalue())
+        self.assertEqual(len(fake_play.call_args_list), 1)
+
+    @mock.patch("hourly.announce.play", return_value=True)
+    def test_fallback_chain_uses_next_engine(self, fake_play):
+        class FailingEngine(FakeEngine):
+            def synth(self, text, dest):
+                self.calls.append(text)
+                return False
+
+        engine = FailingEngine()
+        piper = FailingEngine()
+        espeak = FakeEngine()
+        announcer = Announcer(
+            self.cfg,
+            engine,
+            piper,
+            "pw-play",
+            None,
+            self.root / "chime.wav",
+            extra_fallbacks=(espeak,),
+            stream=io.StringIO(),
+            error_stream=io.StringIO(),
+        )
+        announcer.announce(15, 45)
+        self.assertEqual(len(engine.calls), 1)
+        self.assertEqual(len(piper.calls), 1)
+        self.assertEqual(len(espeak.calls), 1)
+        self.assertIn("using fake", announcer.err.getvalue())
+        self.assertEqual(len(fake_play.call_args_list), 1)
+
+    @mock.patch("hourly.announce.play", return_value=True)
     def test_without_cache_uses_temp_and_removes_it(self, fake_play):
         announcer = self._announcer(None)
         announcer.announce(15, 45)

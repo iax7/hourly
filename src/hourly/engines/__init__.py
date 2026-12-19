@@ -41,13 +41,19 @@ def build(name: str, cfg: Config) -> Engine:
 
 @dataclass(frozen=True)
 class Resolved:
-    """Chosen engine, with its reason and a fallback if speech fails."""
+    """Chosen engine, with its reason and fallbacks if speech fails."""
 
     engine: Engine
     ok: bool
     reason: str = ""
     fallback: Engine | None = None
     warning: str = ""
+    extra_fallbacks: tuple[Engine, ...] = ()
+
+    @property
+    def fallbacks(self) -> tuple[Engine, ...]:
+        chain = (self.fallback,) if self.fallback is not None else ()
+        return chain + self.extra_fallbacks
 
 
 def resolve(cfg: Config) -> Resolved:
@@ -72,6 +78,9 @@ def resolve(cfg: Config) -> Resolved:
     engine = build(cfg.engine, cfg)
     detection = engine.detect()
     if detection.ok:
+        piper = build("piper", cfg)
+        if piper.detect().ok:
+            return Resolved(engine, True, fallback=piper, extra_fallbacks=(espeak,))
         return Resolved(engine, True, fallback=espeak)
 
     espeak_detection = espeak.detect()

@@ -229,6 +229,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         detect_player(),
         cache,
         root / "chime.wav",
+        extra_fallbacks=resolved.extra_fallbacks,
     )
 
     if args.time is not None:
