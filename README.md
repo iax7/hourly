@@ -15,6 +15,10 @@
   cached clips, and a systemd timer if you want it to run on its own.
 </p>
 
+<p align="center">
+  <img src="docs/macos-announce-the-time.webp" alt="macOS Clock settings with Announce the time enabled" width="480" />
+</p>
+
 <h3 align="center"><a href="#getting-started"><ins>Get started</ins></a> &nbsp;·&nbsp; <a href="#edge-tts-natural-voice"><ins>Natural voice with Edge TTS →</ins></a> &nbsp;·&nbsp; <a href="docs/engines.md"><ins>All voices →</ins></a></h3>
 
 ## Features
